@@ -7,11 +7,13 @@ if not GROQ_API_KEY:
     raise ValueError("Clé API Groq non trouvée (définir GROQ_API_KEY).")
 
 # Client Groq — compatible OpenAI
+
 client = OpenAI(
     base_url="https://api.groq.com/openai/v1",
     api_key=GROQ_API_KEY,
 )
-
+for m in client.models.list():
+    print(m.id)
 # Question posée
 question = "Explique-moi la relativité en une phrase."
 
