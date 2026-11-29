@@ -1,0 +1,61 @@
+# instructions
+
+créer répertoire
+créer env virtuel
+        python3 -m venv VirtuelEvaluationFac 
+    activation
+        source VirtuelEvaluationFac/bin/activate 
+
+python3 -m pip install youtube-transcript-api etc etc
+pip install -q -U google-genai
+
+# les fonctions préécrites
+récupérer fonction requests 
+
+# exemple de structure HTML en bs4
+     <li>
+        <h2>Produit 1</h2>
+        <p>Prix : 10 &#x20AC;</p>
+        <p>Description : Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </li>
+
+--> pour pointer le li
+    bs_li_liste = soup_objet.select("li")  <- on obtient un sous objet bs parsable
+on peut atteindre le h2 directement, en itérant les li (for li in bs_li_liste:)
+    et faire li.h2.string
+puis rechercher avec select + in indice 
+    li.select("p")[0].string <- rechercher la premiere balise "p" 
+    li.select("p")[1].string <- la deuxième
+
+split du texte avec "partition" permet de tranformer le ytexte en tuple et le spliter grace à des indices
+    str_bs_li_prix_produit=(str_bs_li_prix_produit.partition(":")[2].partition("€")[0].strip())
+
+
+
+######### squelette main #########
+def main():
+# bla bla
+if __name__ == "__main__": main()
+######################################################
+
+######### fonction requests + erreurs #########
+# récupère le code HTML de la page web et 
+# le stocke dans l'objet soup_objet en utf-8
+# gère les erreurs de la fonction requests.get
+
+def func_get_obj_req(url, encodage="utf-8", delai=10):
+    try:
+        reponse = requests.get(url, timeout=delai)
+        reponse.raise_for_status() # méthode qui déclenche une exception si le code HTTP n'est pas 200
+        reponse.encoding = encodage # impose l'utf-8, on aurait pu passer l'encodage en paramètre de la fonction
+        return reponse, "OK"
+    except requests.exceptions.Timeout:
+        return None, "Erreur : délai dépassé"
+    except requests.exceptions.HTTPError as e:
+        return None, f"Erreur HTTP : {e.response.status_code}"
+    except requests.exceptions.ConnectionError:
+        return None, "Erreur : connexion impossible"
+    except requests.exceptions.RequestException as e:
+        return None, f"Erreur : {e}"
+
+######################################################
